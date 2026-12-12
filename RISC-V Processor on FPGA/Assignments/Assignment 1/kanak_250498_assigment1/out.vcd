@@ -1,5 +1,5 @@
 $date
-	Sat Dec 12 16:04:58 2026
+	Sat Dec 12 22:04:48 2026
 $end
 $version
 	Icarus Verilog
@@ -7,7 +7,7 @@ $end
 $timescale
 	1s
 $end
-$scope module tb_subtractor $end
+$scope module tb_sub $end
 $var wire 1 ! overflow $end
 $var wire 3 " diff3 [2:0] $end
 $var wire 1 # cout $end
