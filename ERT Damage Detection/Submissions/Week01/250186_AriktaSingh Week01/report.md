@@ -78,3 +78,4 @@ Hence,prediction was correct that doubling the noise would double the estimated 
 
 **PART-E**
 Used Gpt to understand the entire problem and lec slides cause was running short on time to read and understand everything from scratch.Along with used it to implement and other ai tools to debug the python functions.
+Initially, the simulation approach added noise to already noisy measured data had to correct this by generating simulated datasets from the fitted model and then adding fresh noise, so that the uncertainty comparison performed correctly.
