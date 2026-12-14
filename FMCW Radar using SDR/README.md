@@ -40,29 +40,29 @@ Traditional pulsed radars measure distance by sending a short, high-power pulse 
 
 ### Core Equations
 
-1. **Transmitted Linear Chirp:** A complex baseband chirp sweeping across bandwidth $`B`$ over sweep duration $`T_c`$ has slope $`k = B / T_c`$:
+**1. Transmitted Linear Chirp:** A complex baseband chirp sweeping across bandwidth $`B`$ over sweep duration $`T_c`$ has slope $`k = B / T_c`$:
 
-   ```math
-   s_{\text{tx}}(t) = \exp\!\left(j 2\pi \left(f_0 t + \frac{1}{2} k t^2\right)\right)
-   ```
+$$
+s_{\text{tx}}(t) = \exp\left(j 2\pi \left(f_0 t + \frac{1}{2} k t^2\right)\right)
+$$
 
-2. **Round-Trip Propagation Delay:** A stationary target at distance $`R`$ reflects the signal back after a delay (where $`c \approx 3 \times 10^8\,\text{m/s}`$ is the speed of light):
+**2. Round-Trip Propagation Delay:** A stationary target at distance $`R`$ reflects the signal back after a delay (where $`c \approx 3 \times 10^8\,\text{m/s}`$ is the speed of light):
 
-   ```math
-   \tau = \frac{2R}{c}
-   ```
+$$
+\tau = \frac{2R}{c}
+$$
 
-3. **Mixing (Dechirping) & Beat Frequency:** Multiplying the transmitted chirp with the complex conjugate of the received echo ($`s_{\text{beat}}(t) = s_{\text{tx}}(t) \cdot s_{\text{rx}}^{\ast}(t)`$) produces a sinusoid at a constant **beat frequency** $`f_b`$:
+**3. Mixing (Dechirping) & Beat Frequency:** Multiplying the transmitted chirp with the complex conjugate of the received echo ($`s_{\text{beat}}(t) = s_{\text{tx}}(t) \cdot s_{\text{rx}}^{\ast}(t)`$) produces a sinusoid at a constant **beat frequency** $`f_b`$:
 
-   ```math
-   f_b = k\tau = \frac{2BR}{c T_c} \quad \Longrightarrow \quad R = \frac{c T_c f_b}{2B}
-   ```
+$$
+f_b = k\tau = \frac{2BR}{c T_c} \quad \Longrightarrow \quad R = \frac{c T_c f_b}{2B}
+$$
 
-4. **Range Resolution:** Applying a Fast Fourier Transform (FFT) to the beat signal reveals spectral peaks corresponding to target distances. The minimum separation required to distinguish two adjacent targets depends solely on the chirp bandwidth:
+**4. Range Resolution:** Applying a Fast Fourier Transform (FFT) to the beat signal reveals spectral peaks corresponding to target distances. The minimum separation required to distinguish two adjacent targets depends solely on the chirp bandwidth:
 
-   ```math
-   \Delta R = \frac{c}{2B}
-   ```
+$$
+\Delta R = \frac{c}{2B}
+$$
 
 ### Why Use a Software-Defined Radio (SDR)?
 Instead of building fixed-function analog RF radar hardware, an **SDR platform** implements waveform synthesis, mixing, filtering, and spectral analysis in software. This lets us design, visualize, and verify the entire radar transceiver in Python and GNU Radio before deploying the same signal-processing workflow onto physical RF hardware.
